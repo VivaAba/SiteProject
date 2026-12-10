@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Study Buddy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap"><a class="logo" href="#top">
+                Study Buddy</a>
+            <nav aria-label="Main">
+                <ul>
+                    <li><a href="#todo">Todo</a></li>
+                    <li><a href="#timer">Timer</a></li>
+                    <li><a href="#quote">Quote</a></li>
+                    <li><a href="#contact">Contact Me</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+        <div class="wrap">
+            <section class="intro" aria-labelledby="intro-title">
+                <div>
+                    <h1 id="intro-title">
+                        Small tools for long study days
+                    </h1>
+                    <p>Write down what you need to do, start a focus timer, and grab a quote when motivation runs low.
+                        Everything here works right in your browser.</p>
+                </div>
+                <!-- Photo by Clay Banks on Unsplash: https://unsplash.com/photos/open-notebook-with-pen-and-pencils-on-desk-n9AaeihA9HI -->
+                <img alt="Open lined notebook with a green pen, two pencils and a pencil cup on a wooden desk" src="images/note.jpg">
+            </section>
+
+
+            <div class="tools">
+                <!-- To-do List -->
+                <section class="card" id="todo" aria-labelledby="todo-title">
+                    <h2 id="todo-title">To-Do List</h2>
+                    <div class="row">
+                        <label for="task-input" class = "sr-only">New task</label>
+                        <input type="text" id="task-input" placeholder="What do you need to do?" maxlength="80">
+                        <button type="button" id="task-add" class="primary">Add task</button>
+                    </div>
+                    <ul id="task-list"></ul>
+                    <p class="muted" id="task-count" aria-live="polite">No tasks yet. Add your first one above.</p>
+                </section>
+                <!-- Timer -->
+                <section class="card" id="timer" aria-labelledby="timer-title">
+                    <h2 id="timer-title">Focus Timer</h2>
+                    <label for="timer-length" class="first">Session length</label>
+                    <select id="timer-length">
+                        <option value="15">15 minutes</option>
+                        <option value="25" selected>25 minutes</option>
+                        <option value="45">45 minutes</option>
+                    </select>
+                    <div id="timer-display" role="timer" aria-label="Time left">25:00</div>
+                    <div class="row">
+                        <button type="button" id="timer-start" class="primary">Start</button>
+                        <button type="button" id="timer-pause">Pause</button>
+                        <button type="button" id="timer-reset">Reset</button>
+                    </div>
+                    <p id="timer-status" aria-live="polite"></p>
+                </section>
+                <!-- Quote -->
+                <section class="card" id="quote" aria-labelledby="quote-title">
+                    <h2 id="quote-title">Quote of the day</h2>
+                    <blockquote>
+                        <p id="quote-text">Press the button for a little push.</p>
+                        <footer id="quote-author"></footer>
+                    </blockquote>
+                    <button type="button" id="quote-btn" class="primary">New quote</button>
+                </section>
+                <!-- Contact -->
+                <section class="card wide" id="contact" aria-labelledby="contact-title">
+                    <h2 id="contact-title">Send feedback</h2>
+                    <form id="feedback-form">
+                        <div class="form-grid">
+                            <div>
+                                <label for="f-name">Name</label>
+                                <input type="text" id="f-name" name="name" required minlength="2" autocomplete="name">
+                            </div>
+                            <div>
+                                <label for="f-email">Email</label>
+                                <input type="email" id="f-email" name="email" required autocomplete="email">
+                            </div>
+                            <div>
+                                <label for="f-rating">Rating (1 to 5)</label>
+                                <input type="number" id="f-rating" name="rating" required min="1" max="5" step="1">
+                            </div>
+                            <div>
+                                <label for="f-type">Feedback type</label>
+                                <select id="f-type" name="type" required>
+                                    <option value="">Choose one</option>
+                                    <option>Bug</option>
+                                    <option>Idea</option>
+                                    <option>Compliment</option>
+                                </select>
+                            </div>
+                        </div>
+                        <label for="f-message">Message</label>
+                        <textarea id="f-message" name="message" rows="4" required minlength="10"
+                            maxlength="300"></textarea>
+                        <p class="submit-row"><button type="submit" class="primary">Send feedback</button></p>
+                    </form>
+                    <p id="thanks" role="status" hidden></p>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site">Study Buddy a project built with plain HTML, CSS and JS.</footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
