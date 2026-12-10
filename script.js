@@ -151,15 +151,48 @@ function showRandomQuote() {
 document.getElementById("quote-btn").addEventListener("click", showRandomQuote);
 
 
+// const form = document.getElementById("feedback-form");
+// const thanks = document.getElementById("thanks");
+
+// form.addEventListener("submit", function(event) {
+//     event.preventDefault();
+
+//     const name = document.getElementById("f-name").value.trim();
+
+//     thanks.textContent = "Thanks, " + name + ", your feedback has been noted!";
+//     form.hidden = true;
+//     thanks.hidden = false;
+// });
+
 const form = document.getElementById("feedback-form");
 const thanks = document.getElementById("thanks");
+const feedbackList = document.getElementById("feedback-list");
+const feedbackEmpty = document.getElementById("feedback-empty");
 
-form.addEventListener("submit", function(event) {
-    event.preventDefault();
+
+form.addEventListener("submit", function (event) {
+    event.preventDefault();   
 
     const name = document.getElementById("f-name").value.trim();
+    const rating = document.getElementById("f-rating").value;
+    const type = document.getElementById("f-type").value;
+    const message = document.getElementById("f-message").value.trim();
+
+    const item = document.createElement("li");
+
+    const title = document.createElement("strong");
+    title.textContent = name + " (" + type + ", " + rating + "/5)";
+
+    const text = document.createElement("p");
+    text.textContent = message;
+
+    item.appendChild(title);
+    item.appendChild(text);
+
+    feedbackList.prepend(item); //последний добавленный отзыв будет вверху списка
+    feedbackEmpty.hidden = true;
 
     thanks.textContent = "Thanks, " + name + ", your feedback has been noted!";
-    form.hidden = true;
     thanks.hidden = false;
+    form.reset();                 
 });
