@@ -150,20 +150,6 @@ function showRandomQuote() {
 }
 document.getElementById("quote-btn").addEventListener("click", showRandomQuote);
 
-
-// const form = document.getElementById("feedback-form");
-// const thanks = document.getElementById("thanks");
-
-// form.addEventListener("submit", function(event) {
-//     event.preventDefault();
-
-//     const name = document.getElementById("f-name").value.trim();
-
-//     thanks.textContent = "Thanks, " + name + ", your feedback has been noted!";
-//     form.hidden = true;
-//     thanks.hidden = false;
-// });
-
 const form = document.getElementById("feedback-form");
 const thanks = document.getElementById("thanks");
 const feedbackList = document.getElementById("feedback-list");
