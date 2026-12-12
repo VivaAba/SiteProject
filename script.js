@@ -1,4 +1,3 @@
-// То до
 const taskInput = document.getElementById("task-input");
 const taskAdd = document.getElementById("task-add");
 const taskList = document.getElementById("task-list");
@@ -28,7 +27,6 @@ function addTask() {
     const label = document.createElement("span");
     label.textContent = text;
 
-
     const doneButton = document.createElement("button");
     doneButton.type ="button";
     doneButton.textContent = "Done";
@@ -47,19 +45,19 @@ function addTask() {
         updateTaskCount();
 });
 
-removeButtton.addEventListener("click", function () {
-    item.remove();
+    removeButtton.addEventListener("click", function () {
+        item.remove();
+        updateTaskCount();
+    });
+
+    item.appendChild(label);
+    item.appendChild(doneButton);
+    item.appendChild(removeButtton);
+    taskList.appendChild(item);
+
+    taskInput.value= "";
+    taskInput.focus();
     updateTaskCount();
-});
-
-item.appendChild(label);
-item.appendChild(doneButton);
-item.appendChild(removeButtton);
-taskList.appendChild(item);
-
-taskInput.value= "";
-taskInput.focus();
-updateTaskCount();
 }
 
 taskAdd.addEventListener("click", addTask);
@@ -83,7 +81,7 @@ function formatTime(totalSeconds) {
 }
 
 function showTime() {
-        timerDisplay.textContent = formatTime(secondsLeft);
+    timerDisplay.textContent = formatTime(secondsLeft);
 }
 
 function stopTimer() {
@@ -175,7 +173,7 @@ form.addEventListener("submit", function (event) {
     item.appendChild(title);
     item.appendChild(text);
 
-    feedbackList.prepend(item); //последний добавленный отзыв будет вверху списка
+    feedbackList.prepend(item); //the last form will be on the top
     feedbackEmpty.hidden = true;
 
     thanks.textContent = "Thanks, " + name + ", your feedback has been noted!";
