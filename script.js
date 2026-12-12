@@ -155,7 +155,7 @@ const feedbackEmpty = document.getElementById("feedback-empty");
 
 
 form.addEventListener("submit", function (event) {
-    event.preventDefault();   
+    event.preventDefault(); //cancel page reload
 
     const name = document.getElementById("f-name").value.trim();
     const rating = document.getElementById("f-rating").value;
